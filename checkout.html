@@ -46,22 +46,22 @@ body{background:radial-gradient(ellipse at top left,#28133e,#08090d 65%)}.card{b
 <main class="container">
 <section class="card" id="formCard">
 <h2>Finalize seu pedido</h2>
-<div class="planos"><div class="plano ativo" data-plano="start" data-valor="14.90" data-nome="Básico"><strong>BÁSICO</strong><span>R$ 14,90</span></div><div class="plano " data-plano="pro" data-valor="19.90" data-nome="Pro"><strong>PRO</strong><span>R$ 19,90</span></div><div class="plano " data-plano="imperio" data-valor="34.90" data-nome="Império + RBX Retrô de brinde"><strong>IMPÉRIO + RBX RETRÔ DE BRINDE</strong><small class="checkout-original">De <del>R$ 64,90</del> por</small><span>R$ 34,90</span></div></div>
+<div class="planos"><div class="plano ativo" data-plano="start" data-valor="19.90" data-nome="Inicial — 2.000 jogos Steam + RBX Retrô"><strong>INICIAL</strong><small style="display:block;margin-top:8px;color:#bbb;line-height:1.5">2.000 jogos Steam + RBX Retrô</small><span>R$ 19,90</span></div><div class="plano" data-plano="pro" data-valor="34.90" data-nome="Intermediário — 20.000 jogos Steam + RBX Retrô"><strong>INTERMEDIÁRIO</strong><small style="display:block;margin-top:8px;color:#bbb;line-height:1.5">20.000 jogos Steam + RBX Retrô</small><span>R$ 34,90</span></div><div class="plano" data-plano="imperio" data-valor="44.90" data-nome="Completo — 40.000 jogos Steam + RBX Retrô + RBX Box"><strong>COMPLETO</strong><small style="display:block;margin-top:8px;color:#bbb;line-height:1.5">40.000 jogos Steam + RBX Retrô + RBX Box</small><span>R$ 44,90</span></div></div>
 <label>Nome</label><input id="nome" placeholder="Seu nome">
 <label>Sobrenome</label><input id="sobrenome" placeholder="Seu sobrenome">
 <label>E-mail</label><input id="email" type="email" placeholder="seuemail@exemplo.com">
 <label>WhatsApp</label><input id="telefone" inputmode="numeric" placeholder="(31) 99999-9999">
 <div class="pix"><div class="pix-badge">PIX</div><div><strong>Pagamento via Pix</strong><br><small style="color:#999">QR Code e Pix Copia e Cola</small></div></div>
-<button class="btn" id="gerarPix">GERAR PIX • R$ 14,90</button>
+<button class="btn" id="gerarPix">GERAR PIX • R$ 19,90</button>
 <div class="erro" id="erro"></div>
 </section>
 <section class="card">
 <div id="resumo">
   <h2>Resumo do pedido</h2>
   <div class="resumo-linha"><span>Produto</span><strong>RBX Império</strong></div>
-  <div class="resumo-linha"><span>Plano</span><strong id="resumoPlano">Básico</strong></div>
+  <div class="resumo-linha"><span>Plano</span><strong id="resumoPlano">Inicial — 2.000 jogos Steam + RBX Retrô</strong></div>
   <div class="resumo-linha"><span>Pagamento</span><strong>Pix</strong></div>
-  <div class="total"><strong>Total</strong><strong id="resumoValor">R$ 14,90</strong></div>
+  <div class="total"><strong>Total</strong><strong id="resumoValor">R$ 19,90</strong></div>
   <div class="info">Após gerar o Pix, faça o pagamento pelo aplicativo do seu banco. A página verificará automaticamente o status da transação.</div>
 </div>
 <div id="areaPix">
@@ -79,8 +79,8 @@ body{background:radial-gradient(ellipse at top left,#28133e,#08090d 65%)}.card{b
 <script>
 const API = "https://rbx-imperio-key-server.onrender.com";
 let plano = "start";
-let valor = "14.90";
-let nomePlano = "Básico";
+let valor = "19.90";
+let nomePlano = "Inicial — 2.000 jogos Steam + RBX Retrô";
 let referenciaAtual = null;
 let timerStatus = null;
 const planos = document.querySelectorAll(".plano");
@@ -189,7 +189,7 @@ async function consultarStatus(){
           throw new Error(acesso.error || "Não foi possível liberar o acesso.");
         }
         box.textContent = (acesso.plano === "combo" || acesso.plano === "imperio")
-          ? "✓ Pagamento aprovado! Abrindo seu Plano Império com o RBX Retrô de brinde..."
+          ? "✓ Pagamento aprovado! Abrindo o acesso ao seu pacote completo..."
           : acesso.plano === "retro"
           ? "✓ Pagamento aprovado! Abrindo o download do Império Retrô..."
           : "✓ Pagamento aprovado! Entrando na Área do Cliente...";
